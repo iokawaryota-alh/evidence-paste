@@ -10,6 +10,9 @@ const DOM = {
   // Main content
   testCaseListContainer: document.getElementById("testCaseList"),
   addTestCaseButtonGlobal: document.getElementById("addTestCaseButtonGlobal"),
+  designDocUrlInput: document.getElementById("designDocUrlInput"),
+  saveDesignDocUrlButton: document.getElementById("saveDesignDocUrlButton"),
+  openDesignDocLink: document.getElementById("openDesignDocLink"),
 
   // Buttons
   addTestCaseButton: document.getElementById("addTestCaseButton"),

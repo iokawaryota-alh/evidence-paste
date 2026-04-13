@@ -66,6 +66,18 @@ export async function getImageFromIndexedDB(evidenceId) {
   });
 }
 
+export async function getAllImageKeysFromIndexedDB() {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction([STORE_NAME], "readonly");
+    const store = transaction.objectStore(STORE_NAME);
+    const request = store.getAllKeys();
+
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+}
+
 /**
  * IndexedDBから画像を削除
  * @param {string} evidenceId

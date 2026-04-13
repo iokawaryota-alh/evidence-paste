@@ -117,6 +117,7 @@ body {
 .test-case-section-container {
   background: #f9fafb;
   border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
@@ -417,9 +418,6 @@ body.sidebar-open #sidebarToggleBtn {
 }
 
 /* サイドバーの幅を変更 */
-#sidebar {
-  width: 500px;
-}
 
 /* プロジェクト名のスタイル追加 */
 .project-name {
@@ -431,12 +429,118 @@ body.sidebar-open #sidebarToggleBtn {
 }
 
 /* テストケース選択時のスタイル */
-.test-case-section-container {
-  transition: all 0.3s ease;
-}
 
 .test-case-section-container.selected {
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.4);
+}
+
+.test-case-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.test-case-header-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.test-case-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.test-case-hide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #4b5563;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.test-case-hidden-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.test-case-collapsed-bar {
+  display: none;
+}
+
+.test-case-section-container-hidden {
+  background: linear-gradient(180deg, #f3f4f6 0%, #e5e7eb 100%);
+  border-color: #d1d5db;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.test-case-section-container-hidden .test-case-body {
+  display: none;
+}
+
+.test-case-section-container-hidden .test-case-header {
+  margin-bottom: 0;
+}
+
+.test-case-section-container-hidden .test-case-name-input {
+  display: none;
+}
+
+.test-case-section-container-hidden .test-case-hidden-badge {
+  background: #d1d5db;
+  color: #374151;
+}
+
+.test-case-section-container-hidden .test-case-collapsed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 18px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(107, 114, 128, 0.16);
+  color: #4b5563;
+}
+
+.test-case-collapsed-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.test-case-collapsed-state {
+  font-size: 0.78rem;
+  color: #6b7280;
+  white-space: nowrap;
 }
 
 /* 編集モード用のinput */
@@ -466,4 +570,216 @@ body.sidebar-open #sidebarToggleBtn {
 
 #sidebar .project-nav-item:hover .edit-project-icon {
   opacity: 1;
+}
+
+#contentShell {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+#appContent {
+  flex: 1;
+  min-width: 0;
+}
+
+#floatingActionRail {
+  width: 320px;
+  position: sticky;
+  top: 24px;
+  flex-shrink: 0;
+}
+
+.floating-action-card {
+  background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%);
+  border: 1px solid #dbe5f4;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  padding: 20px;
+}
+
+.floating-action-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f46e5;
+  margin-bottom: 8px;
+}
+
+.floating-action-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.floating-action-description {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #4b5563;
+  margin-bottom: 18px;
+}
+
+.floating-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-rail-btn {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+}
+
+.action-rail-btn:hover {
+  transform: translateY(-1px);
+}
+
+.action-rail-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.action-rail-btn-primary {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+}
+
+.action-rail-btn-secondary {
+  background: linear-gradient(135deg, #475569 0%, #334155 100%);
+}
+
+.action-rail-btn-success {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.action-rail-btn-danger {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.action-rail-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #dbe5f4;
+  color: #1f2937;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#projectMetaCard {
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+}
+
+.project-meta-header {
+  margin-bottom: 8px;
+}
+
+.project-meta-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 2px;
+}
+
+.project-meta-description {
+  font-size: 0.82rem;
+  color: #4b5563;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.project-meta-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-meta-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+  background: #fff;
+  color: #111827;
+}
+
+.project-meta-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+.project-meta-save-button,
+.design-doc-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.project-meta-save-button {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.design-doc-link {
+  background: #111827;
+  color: #fff;
+}
+
+.design-doc-link.disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  #contentShell {
+    flex-direction: column;
+  }
+
+  #floatingActionRail {
+    width: 100%;
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-meta-controls {
+    flex-direction: column;
+  }
+
+  .test-case-header,
+  .test-case-header-main,
+  .test-case-header-actions,
+  .test-case-section-container-hidden .test-case-collapsed-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .test-case-collapsed-state {
+    white-space: normal;
+  }
 }

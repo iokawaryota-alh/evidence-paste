@@ -1,0 +1,17 @@
+{
+  "name": "playwright",
+  "version": "1.0.0",
+  "description": "このフォルダには、アプリ本体とは分離して Playwright を使った確認用ファイルだけを置きます。",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:abnormal": "playwright test tests/persistence-abnormal.spec.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}

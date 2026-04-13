@@ -285,6 +285,66 @@ export function blobToDataURL(blob) {
   });
 }
 
+export async function createThumbnailBlob(
+  blob,
+  {
+    maxDimension = 320,
+    mimeType = "image/jpeg",
+    quality = 0.75,
+    backgroundColor = "#ffffff",
+  } = {}
+) {
+  const objectUrl = URL.createObjectURL(blob);
+
+  try {
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = objectUrl;
+    });
+
+    const longestSide = Math.max(img.width, img.height) || 1;
+    const scale = Math.min(1, maxDimension / longestSide);
+    const width = Math.max(1, Math.round(img.width * scale));
+    const height = Math.max(1, Math.round(img.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+      throw new Error("Failed to create thumbnail canvas context");
+    }
+
+    if (mimeType === "image/jpeg") {
+      ctx.fillStyle = backgroundColor;
+      ctx.fillRect(0, 0, width, height);
+    } else {
+      ctx.clearRect(0, 0, width, height);
+    }
+
+    ctx.drawImage(img, 0, 0, width, height);
+
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob(
+        (thumbnailBlob) => {
+          if (thumbnailBlob) {
+            resolve(thumbnailBlob);
+          } else {
+            reject(new Error("Failed to create thumbnail blob"));
+          }
+        },
+        mimeType,
+        mimeType === "image/jpeg" ? quality : undefined
+      );
+    });
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
 /**
  * Web Workerを使って画像にテキストをスタンプします。
  * @param {Blob} blob
